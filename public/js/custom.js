@@ -97,7 +97,12 @@ function modal_update(attr,modal_data) {
 
 			active.after(clone);
 
+			// A member added here has no display value yet, so we show its DN
+			clone.find('.member-display')
+				.remove();
+
 			clone.find('input')
+				.removeAttr('hidden')
 				.attr('value',item)
 				.addClass('border-focus')
 
@@ -109,9 +114,14 @@ function modal_update(attr,modal_data) {
 	if (! modal_data.length) {
 		var clear = existing.shift();
 
-		$('form[id^="dn-"] attribute#'+attr+' input[value="'+clear+'"]')
+		var cleared = $('form[id^="dn-"] attribute#'+attr+' input[value="'+clear+'"]')
 			.attr('value',"")
-			.next('.input-group-end')
+			.removeAttr('hidden');
+
+		cleared.siblings('.member-display')
+			.remove();
+
+		cleared.next('.input-group-end')
 			.empty();
 	}
 

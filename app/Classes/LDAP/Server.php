@@ -299,6 +299,7 @@ final class Server
 					'c'					// Needed for the tree to show icons for countries
 				]))
 			->list()
+			->limit(config('pla.tree.limit',0))
 			->get()
 			->sort() ?: NULL;
 	}
@@ -307,11 +308,13 @@ final class Server
 	 * Fetch a DN from the server
 	 *
 	 * @param string $dn
-	 * @param array $attrs
+	 * @param array|null $attrs Attributes to request, or NULL for all user and operational attributes (plus any configured in pla.fetch.attrs)
 	 * @return Model|null
 	 */
-	public function fetch(string $dn,array $attrs=['*','+']): ?Model
+	public function fetch(string $dn,?array $attrs=NULL): ?Model
 	{
+		$attrs ??= array_merge(['*','+'],config('pla.fetch.attrs',[]));
+
 		static $depth = [];
 		$cd = Arr::get($depth,$dn,0);
 

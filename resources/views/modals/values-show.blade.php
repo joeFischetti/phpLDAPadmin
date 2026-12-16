@@ -25,8 +25,9 @@
 		$('label#attr').append(modal_attr)
 		console.log('modal_tag:',modal_tag);
 
-		// Populate the existing members
-		$('div#template-default attribute#'+modal_attr+' input[type=text][name^="'+modal_attr+'['+modal_tag+']"]:not(.no-edit)')
+		// Populate the existing members (internal attributes are on their own tab, with their first values in hidden inputs)
+		$('div#template-default attribute#'+modal_attr+' input[type=text][name^="'+modal_attr+'['+modal_tag+']"]:not(.no-edit),'
+			+'div#internal attribute#'+modal_attr+' input[name^="'+modal_attr+'['+modal_tag+']"]')
 			.filter((index,element)=>$(element).val())
 			.each((index,element)=>
 				$('select#source').append(new Option($(element).val(),$(element).val())));

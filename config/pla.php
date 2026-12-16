@@ -44,6 +44,16 @@ return [
 	'allow_guest' => env('LDAP_ALLOW_GUEST',FALSE),
 
 	/*
+	 * Limit the number of children retrieved when a branch of the tree is opened (0 for no limit).
+	 *
+	 * Useful when a container holds many thousands of entries. When the limit is reached, the tree
+	 * shows a "Size Limit" item, and the remaining entries can be found by searching.
+	 */
+	'tree' => [
+		'limit' => (int)env('LDAP_TREE_LIMIT',0),
+	],
+
+	/*
 	 |--------------------------------------------------------------------------
 	 | Base DNs
 	 |--------------------------------------------------------------------------
@@ -53,6 +63,16 @@ return [
 	 |
 	 */
 	'base_dns' => ($x=env('LDAP_BASE_DN', NULL)) ? explode(':',$x) : NULL,
+
+	/*
+	 * Additional attributes to request when fetching an entry, as well as user (*) and operational (+) attributes.
+	 *
+	 * Some servers only return certain operational attributes when they are explicitly requested,
+	 * eg: ibm-allGroups,ibm-allMembers on IBM Security Directory Server
+	 */
+	'fetch' => [
+		'attrs' => array_filter(explode(',',env('LDAP_FETCH_ATTRS',''))),
+	],
 
 	/*
 	 |--------------------------------------------------------------------------
@@ -114,6 +134,22 @@ return [
 	],
 
 	/*
+	 * Default search, used when the search term is a plain word (ie: not "attribute=value").
+	 *
+	 * If no filter is defined, a plain word is used to find an attribute name (the default behaviour).
+	 */
+	'search' => [
+		// LDAP filter to find entries, where %s is replaced with the (escaped) search term
+		// eg: (&(objectClass=inetOrgPerson)(|(sn=%s*)(givenName=%s*)(uid=%s*)(mail=%s*)))
+		'filter' => env('LDAP_SEARCH_FILTER',NULL),
+		// Attributes to show for each entry found, instead of its DN, eg: cn,mail
+		'display' => array_filter(explode(',',env('LDAP_SEARCH_DISPLAY',''))),
+		// Maximum entries to return from each base DN
+		'limit' => (int)env('LDAP_SEARCH_LIMIT',100),
+	],
+
+
+	/*
 	 * The key that will be used for unique handling of entries
 	 */
 	'guidkey' => env('LDAP_GUIDKEY','entryuuid'),
@@ -123,6 +159,14 @@ return [
 	 */
 	'limit' => [
 		'values' => env('LDAP_LIMIT_VALUES',10),
+	],
+
+	/*
+	 * Group members (member, uniqueMember)
+	 */
+	'member' => [
+		// Attributes of each member to show with its DN, eg: displayName,mail
+		'display' => array_filter(explode(',',env('LDAP_MEMBER_DISPLAY',''))),
 	],
 
 	'template' => [

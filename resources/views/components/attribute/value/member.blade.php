@@ -1,11 +1,21 @@
+@php
+	$label = $value ? $o->display($value) : NULL;
+@endphp
+
 <div class="input-group has-validation">
+	@if($label)
+		<!-- The member's display attributes are shown in place of its DN, which stays in the (hidden) input below -->
+		<div class="form-control rounded mb-1 member-display" title="{{ $value }}">{{ $label }}</div>
+	@endif
+
 	<input type="text"
 		{{ $attributes->only('class')->class([
 			'is-invalid'=>($e=$errors->get($o->name_lc.'.'.$dotkey))
 		]) }}
 		name="{{ $o->name_lc }}[{{ $attrtag }}][]"
 		value="{{ $value }}"
-		readonly>
+		readonly
+		@if($label) hidden @endif>
 
 	@if($value)
 		@if($o->dn_exists($value))
