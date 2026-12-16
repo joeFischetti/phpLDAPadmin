@@ -299,6 +299,7 @@ final class Server
 					'c'					// Needed for the tree to show icons for countries
 				]))
 			->list()
+			->limit(config('pla.tree.limit',0))
 			->get()
 			->sort() ?: NULL;
 	}

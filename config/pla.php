@@ -44,6 +44,16 @@ return [
 	'allow_guest' => env('LDAP_ALLOW_GUEST',FALSE),
 
 	/*
+	 * Limit the number of children retrieved when a branch of the tree is opened (0 for no limit).
+	 *
+	 * Useful when a container holds many thousands of entries. When the limit is reached, the tree
+	 * shows a "Size Limit" item, and the remaining entries can be found by searching.
+	 */
+	'tree' => [
+		'limit' => (int)env('LDAP_TREE_LIMIT',0),
+	],
+
+	/*
 	 |--------------------------------------------------------------------------
 	 | Base DNs
 	 |--------------------------------------------------------------------------
