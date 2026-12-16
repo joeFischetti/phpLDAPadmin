@@ -55,6 +55,16 @@ return [
 	'base_dns' => ($x=env('LDAP_BASE_DN', NULL)) ? explode(':',$x) : NULL,
 
 	/*
+	 * Additional attributes to request when fetching an entry, as well as user (*) and operational (+) attributes.
+	 *
+	 * Some servers only return certain operational attributes when they are explicitly requested,
+	 * eg: ibm-allGroups,ibm-allMembers on IBM Security Directory Server
+	 */
+	'fetch' => [
+		'attrs' => array_filter(explode(',',env('LDAP_FETCH_ATTRS',''))),
+	],
+
+	/*
 	 |--------------------------------------------------------------------------
 	 | Custom Date Format
 	 |--------------------------------------------------------------------------
